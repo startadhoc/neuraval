@@ -1,12 +1,17 @@
 import "./globals.css";
 import Link from "next/link";
+import type { Metadata } from "next";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Neuraval - Web & AI Solutions",
   description: "Empowering businesses with Website Development & AI Automation",
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
       <body className="bg-gray-50 text-gray-900">

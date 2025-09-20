@@ -5,11 +5,13 @@ export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState("");
 
-  const handleChange = (e) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("Sending...");
 
@@ -28,7 +30,7 @@ export default function Contact() {
       } else {
         setStatus("❌ Failed to send message.");
       }
-    } catch (error) {
+    } catch (_error) {
       setStatus("❌ Something went wrong.");
     }
   };
@@ -68,7 +70,7 @@ export default function Contact() {
           onChange={handleChange}
           placeholder="Your Message"
           className="w-full border rounded-lg px-4 py-2"
-          rows="4"
+          rows={4}
           required
         />
         <button
