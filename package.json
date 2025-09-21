@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deploy": "git add . && git commit -m \"Quick deploy\" && git push origin main"
   },
   "dependencies": {
     "next": "15.5.3",
